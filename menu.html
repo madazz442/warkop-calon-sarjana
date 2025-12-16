@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Menu UMKM</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 20px;
+        background: url('img/background.jpeg') center/cover no-repeat;
+         height: 108vh;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        background: rgba(0,0,0,0.55);
+        padding: 18px;
+        color: white;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 50px;
+    }
+
+    .item {
+        background: rgba(255,255,255,0.85);
+        padding: 20px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .item:hover {
+        transform: scale(1.03);
+    }
+
+    .item img {
+        width: 100%;
+        border-radius: 10px;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    button {
+        margin-top: 12px;
+        padding: 12px;
+        width: 100%;
+        background: #3e2723;
+        border: none;
+        color: white;
+        border-radius: 12px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Daftar Menu Warkop Calon Sarjana</h2>
+
+<div class="menu-grid">
+
+    <div class="item">
+        <img src="img/kopi_hitam.jpg">
+        <h3>Kopi Hitam</h3>
+        <p>Rp 5.000</p>
+        <button onclick="checkout('Kopi Hitam',5000)">Pesan</button>
+    </div>
+
+    <div class="item">
+        <img src="img/kopics.jpeg">
+        <h3>Kopi Cs</h3>
+        <p>Rp 15.000</p>
+        <button onclick="checkout('Kopi Susu Gula Aren',15000)">Pesan</button>
+    </div>
+    
+     <div class="item">
+        <img src="img/goodday.jpg">
+        <h3>GoodDay All Varian</h3>
+        <p>Rp 6.000</p>
+        <button onclick="checkout('GoodDay All Varian',6000)">Pesan</button>
+    </div>
+    
+     <div class="item">
+        <img src="img/makanan_enak.jpg">
+        <h3>Intel Rebus</h3>
+        <p>Rp 15.000</p>
+        <button onclick="checkout('Indomie Rebus Telor',15000)">Pesan</button>
+    </div>
+
+    <div class="item">
+        <img src="img/intel_goreng.jpg">
+        <h3>Intel Goreng</h3>
+        <p>Rp 15.000</p>
+        <button onclick="checkout('Indomie Goreng Telor',15000)">Pesan</button>
+    </div>
+    
+     <div class="item">
+        <img src="img/pisang_rakab.jpg">
+        <h3>Pisang Rakab</h3>
+        <p>Rp 12.000</p>
+        <button onclick="checkout('Pisang Rakab',12000)">Pesan</button>
+    </div>
+    
+     <div class="item">
+        <img src="img/roti_rakab.jpg">
+        <h3>Roti Rakab</h3>
+        <p>Rp 12.000</p>
+        <button onclick="checkout('Roti Bakar Coklat Keju',12000)">Pesan</button>
+    </div>
+    
+     <div class="item">
+        <img src="img/gorengan.jpg">
+        <h3>Gorengan</h3>
+        <p>Rp 2.000</p>
+        <button onclick="checkout('Gorengan',2000)">Pesan</button>
+    </div>
+
+</div>
+
+<script>
+function checkout(menu, harga) {
+    localStorage.setItem("pesanan", menu);
+    localStorage.setItem("harga", harga);
+    window.location.href = "checkout.html";
+}
+</script>
+
+</body>
+</html>
